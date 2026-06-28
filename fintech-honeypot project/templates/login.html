@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 HoneyShield - Admin Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            background: #050a0f;
+            color: #c9d1d9;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Particles */
+        #particles-js {
+            position: fixed;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            z-index: 0;
+        }
+
+        /* Scan line */
+        .scan-line {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent, #58a6ff, transparent);
+            animation: scanDown 4s linear infinite;
+            z-index: 1;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        @keyframes scanDown {
+            from { top: 0; }
+            to   { top: 100vh; }
+        }
+
+        /* Main login box */
+        .login-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            padding: 20px;
+        }
+
+        /* Logo area */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 35px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg,
+                rgba(88,166,255,0.2),
+                rgba(63,185,80,0.1));
+            border: 2px solid rgba(88,166,255,0.3);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 20px;
+            animation: logoPulse 3s infinite;
+        }
+
+        @keyframes logoPulse {
+            0%,100% {
+                box-shadow: 0 0 20px rgba(88,166,255,0.3);
+                border-color: rgba(88,166,255,0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(88,166,255,0.6);
+                border-color: rgba(88,166,255,0.6);
+            }
+        }
+
+        .logo-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #58a6ff, #3fb950);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        .logo-sub {
+            color: #8b949e;
+            font-size: 0.82rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Login card */
+        .login-card {
+            background: rgba(22,27,34,0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(48,54,61,0.8);
+            border-radius: 20px;
+            padding: 40px;
+            animation: fadeInUp 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                #58a6ff, #3fb950, #f85149);
+        }
+
+        /* Form elements */
+        .form-label {
+            color: #8b949e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8b949e;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(13,17,23,0.8);
+            border: 1px solid rgba(48,54,61,0.8);
+            border-radius: 10px;
+            padding: 14px 16px 14px 45px;
+            color: #e6edf3;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: #58a6ff;
+            box-shadow: 0 0 0 3px rgba(88,166,255,0.1);
+            background: rgba(13,17,23,0.95);
+        }
+
+        .form-input::placeholder {
+            color: rgba(139,148,158,0.5);
+        }
+
+        /* Show/hide password */
+        .toggle-pass {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8b949e;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 2;
+            transition: color 0.2s;
+        }
+
+        .toggle-pass:hover {
+            color: #58a6ff;
+        }
+
+        /* Login button */
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(255,255,255,0.15),
+                transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(88,166,255,0.4);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .btn-login.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* Error message */
+        .error-msg {
+            background: rgba(248,81,73,0.1);
+            border: 1px solid rgba(248,81,73,0.3);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: #f85149;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            20%      { transform: translateX(-8px); }
+            40%      { transform: translateX(8px); }
+            60%      { transform: translateX(-5px); }
+            80%      { transform: translateX(5px); }
+        }
+
+        /* Success message */
+        .success-msg {
+            background: rgba(63,185,80,0.1);
+            border: 1px solid rgba(63,185,80,0.3);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: #3fb950;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Security info */
+        .security-info {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(48,54,61,0.5);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #8b949e;
+            font-size: 0.75rem;
+        }
+
+        .security-item i {
+            color: #3fb950;
+        }
+
+        /* Back to home */
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #8b949e;
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-link a:hover {
+            color: #58a6ff;
+        }
+
+        /* Attempts counter */
+        .attempts-info {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: #8b949e;
+        }
+
+        .attempts-info span {
+            color: #e3b341;
+            font-weight: 700;
+        }
+
+        /* Locked state */
+        .locked-overlay {
+            text-align: center;
+            padding: 20px 0;
+            display: none;
+        }
+
+        .locked-icon {
+            font-size: 3rem;
+            color: #f85149;
+            margin-bottom: 15px;
+            animation: lockShake 0.5s ease;
+        }
+
+        .countdown {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #f85149;
+            margin: 10px 0;
+        }
+
+        /* Typing effect cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #58a6ff;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%,100% { opacity: 1; }
+            50%      { opacity: 0; }
+        }
+
+        /* Floating labels animation */
+        @keyframes fadeInDown {
+            from { opacity:0; transform:translateY(-20px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity:0; transform:translateY(20px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(88,166,255,0.3);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="scan-line"></div>
+<div id="particles-js"></div>
+
+
+<div class="login-wrapper">
+
+    <!-- Logo -->
+    <div class="logo-area">
+        <div class="logo-icon">🍯</div>
+        <div class="logo-title">HoneyShield</div>
+        <div class="logo-sub">Security Operations Center</div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+
+        <!-- Error message (shown when wrong password) -->
+        {% if error %}
+        <div class="error-msg">
+            <i class="fas fa-exclamation-circle"></i>
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- Success message -->
+        {% if success %}
+        <div class="success-msg">
+            <i class="fas fa-check-circle"></i>
+            {{ success }}
+        </div>
+        {% endif %}
+
+        <!-- Normal login form -->
+        <div id="loginForm">
+
+            <h5 style="color:#e6edf3; font-weight:700; margin-bottom:6px;">
+                Administrator Login
+            </h5>
+            <p style="color:#8b949e; font-size:0.82rem; margin-bottom:25px;">
+                Enter your credentials to access the dashboard
+            </p>
+
+            <form method="POST" action="/admin/login" id="loginFormEl">
+
+                <!-- Username -->
+                <div>
+                    <label class="form-label">
+                        <i class="fas fa-user"></i> &nbsp;Username
+                    </label>
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input
+                            type="text"
+                            name="username"
+                            class="form-input"
+                            placeholder="Enter username"
+                            id="usernameInput"
+                            autocomplete="off"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i> &nbsp;Password
+                    </label>
+                    <div class="input-group" style="position:relative">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="Enter password"
+                            id="passwordInput"
+                            required>
+                        <i class="fas fa-eye toggle-pass"
+                           id="togglePass"
+                           onclick="togglePassword()"></i>
+                    </div>
+                </div>
+
+                <!-- Remember me -->
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:5px;">
+                    <input type="checkbox"
+                           id="remember"
+                           name="remember"
+                           style="accent-color:#58a6ff; width:16px; height:16px;">
+                    <label for="remember"
+                           style="color:#8b949e; font-size:0.85rem; cursor:pointer;">
+                        Keep me logged in
+                    </label>
+                </div>
+
+                <!-- Login button -->
+                <button type="submit" class="btn-login" id="loginBtn">
+                    <i class="fas fa-shield-alt"></i>
+                    &nbsp; Access Dashboard
+                </button>
+
+            </form>
+
+            <!-- Attempts info -->
+            <div class="attempts-info" id="attemptsInfo" style="display:none;">
+                ⚠️ Failed attempts:
+                <span id="attemptCount">0</span>/5
+            </div>
+
+        </div>
+
+        <!-- Locked state (shown after 5 failed attempts) -->
+        <div class="locked-overlay" id="lockedState">
+            <div class="locked-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h5 style="color:#f85149; font-weight:700;">
+                Account Locked!
+            </h5>
+            <p style="color:#8b949e; font-size:0.85rem; margin:10px 0;">
+                Too many failed attempts.<br>
+                Try again in:
+            </p>
+            <div class="countdown" id="countdown">30</div>
+            <p style="color:#8b949e; font-size:0.8rem;">seconds</p>
+        </div>
+
+        <!-- Security badges -->
+        <div class="security-info">
+            <div class="security-item">
+                <i class="fas fa-shield-alt"></i>
+                Encrypted
+            </div>
+            <div class="security-item">
+                <i class="fas fa-lock"></i>
+                Secure Session
+            </div>
+            <div class="security-item">
+                <i class="fas fa-eye-slash"></i>
+                Protected
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Back link -->
+    <div class="back-link">
+        <a href="/">
+            <i class="fas fa-arrow-left"></i>
+            Back to Home
+        </a>
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// ===== PARTICLES =====
+particlesJS('particles-js', {
+    particles: {
+        number: { value: 50 },
+        color: { value: ['#58a6ff', '#3fb950', '#f85149'] },
+        shape: { type: 'circle' },
+        opacity: { value: 0.2, random: true },
+        size: { value: 2, random: true },
+        line_linked: {
+            enable: true,
+            distance: 120,
+            color: '#30363d',
+            opacity: 0.2,
+            width: 1
+        },
+        move: {
+            enable: true,
+            speed: 1,
+            random: true
+        }
+    },
+    interactivity: {
+        events: {
+            onhover: { enable: true, mode: 'repulse' }
+        }
+    }
+});
+
+
+// ===== TOGGLE PASSWORD VISIBILITY =====
+function togglePassword() {
+    const input = document.getElementById('passwordInput');
+    const icon  = document.getElementById('togglePass');
+
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+}
+
+
+// ===== FAILED ATTEMPTS TRACKER =====
+let attempts = parseInt(
+    localStorage.getItem('loginAttempts') || '0'
+);
+let lockTime = parseInt(
+    localStorage.getItem('lockTime') || '0'
+);
+
+// Check if currently locked
+function checkLocked() {
+    const now = Date.now();
+    if (lockTime > now) {
+        showLocked(Math.ceil((lockTime - now) / 1000));
+        return true;
+    }
+    return false;
+}
+
+function showLocked(seconds) {
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('lockedState').style.display = 'block';
+
+    let remaining = seconds;
+    document.getElementById('countdown').textContent = remaining;
+
+    const timer = setInterval(() => {
+        remaining--;
+        document.getElementById('countdown').textContent = remaining;
+
+        if (remaining <= 0) {
+            clearInterval(timer);
+            // Reset and show form
+            localStorage.removeItem('loginAttempts');
+            localStorage.removeItem('lockTime');
+            attempts = 0;
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('lockedState').style.display = 'none';
+        }
+    }, 1000);
+}
+
+// On page load check lock
+checkLocked();
+
+// Show attempts if any
+if (attempts > 0 && attempts < 5) {
+    document.getElementById('attemptsInfo').style.display = 'block';
+    document.getElementById('attemptCount').textContent = attempts;
+}
+
+
+// ===== FORM SUBMIT =====
+document.getElementById('loginFormEl').addEventListener('submit', function(e) {
+    if (checkLocked()) {
+        e.preventDefault();
+        return;
+    }
+
+    const btn = document.getElementById('loginBtn');
+    btn.classList.add('loading');
+    btn.innerHTML = `
+        <i class="fas fa-spinner fa-spin">

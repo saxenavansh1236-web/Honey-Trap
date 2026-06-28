@@ -1,0 +1,8 @@
+flask
+flask-limiter
+flask-session
+colorama
+requests
+pyotp
+qrcode
+pillow

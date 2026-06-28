@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍯 HoneyShield - FinTech API Security</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #050a0f;
+            color: #c9d1d9;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Particles */
+        #particles-js {
+            position: fixed;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            background: rgba(13,17,23,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(88,166,255,0.15);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #58a6ff, #3fb950);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .nav-btn.outline {
+            background: transparent;
+            color: #58a6ff;
+            border: 1px solid rgba(88,166,255,0.4);
+        }
+
+        .nav-btn.outline:hover {
+            background: rgba(88,166,255,0.1);
+            box-shadow: 0 0 20px rgba(88,166,255,0.3);
+        }
+
+        .nav-btn.filled {
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
+            color: white;
+        }
+
+        .nav-btn.filled:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(88,166,255,0.4);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(248,81,73,0.1);
+            border: 1px solid rgba(248,81,73,0.3);
+            color: #f85149;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%,100% { box-shadow: 0 0 10px rgba(248,81,73,0.3); }
+            50%      { box-shadow: 0 0 25px rgba(248,81,73,0.6); }
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            background: #f85149;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,100% { opacity:1; transform:scale(1); }
+            50%      { opacity:0.4; transform:scale(1.4); }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #58a6ff, #3fb950, #f85149);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: #8b949e;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn-primary-hero {
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(88,166,255,0.4);
+            color: white;
+        }
+
+        .btn-secondary-hero {
+            background: transparent;
+            color: #c9d1d9;
+            padding: 14px 35px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(48,54,61,0.8);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary-hero:hover {
+            background: rgba(88,166,255,0.05);
+            border-color: rgba(88,166,255,0.3);
+            color: #58a6ff;
+            transform: translateY(-3px);
+        }
+
+        /* ===== STATS ROW ===== */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 30px 40px;
+            background: rgba(22,27,34,0.6);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(48,54,61,0.5);
+            border-bottom: 1px solid rgba(48,54,61,0.5);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #58a6ff, #3fb950);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-txt {
+            font-size: 0.78rem;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #e6edf3;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #8b949e;
+            margin-bottom: 50px;
+            font-size: 0.95rem;
+        }
+
+        .feature-card {
+            background: rgba(22,27,34,0.8);
+            border: 1px solid rgba(48,54,61,0.6);
+            border-radius: 16px;
+            padding: 30px;
+            height: 100%;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+        }
+
+        .feature-card.blue::before  { background: linear-gradient(90deg,#58a6ff,#1f6feb); }
+        .feature-card.green::before { background: linear-gradient(90deg,#3fb950,#2ea043); }
+        .feature-card.red::before   { background: linear-gradient(90deg,#f85149,#da3633); }
+        .feature-card.purple::before{ background: linear-gradient(90deg,#bc8cff,#8957e5); }
+        .feature-card.yellow::before{ background: linear-gradient(90deg,#e3b341,#d29922); }
+        .feature-card.orange::before{ background: linear-gradient(90deg,#ff7b72,#f85149); }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            border-color: rgba(88,166,255,0.3);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #e6edf3;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            color: #8b949e;
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .how-section {
+            background: rgba(13,17,23,0.8);
+            padding: 80px 40px;
+            border-top: 1px solid rgba(48,54,61,0.4);
+            border-bottom: 1px solid rgba(48,54,61,0.4);
+        }
+
+        .step-card {
+            background: rgba(22,27,34,0.9);
+            border: 1px solid rgba(48,54,61,0.6);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(88,166,255,0.3);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #58a6ff, #1f6feb);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 20px rgba(88,166,255,0.4);
+        }
+
+        .step-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #e6edf3;
+            margin-bottom: 10px;
+        }
+
+        .step-desc {
+            color: #8b949e;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* ===== API ENDPOINTS ===== */
+        .endpoints-section {
+            padding: 80px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .endpoint-item {
+            background: rgba(22,27,34,0.8);
+            border: 1px solid rgba(48,54,61,0.5);
+            border-radius: 12px;
+            padding: 18px 24px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .endpoint-item:hover {
+            border-color: rgba(88,166,255,0.3);
+            background: rgba(88,166,255,0.03);
+            transform: translateX(5px);
+        }
+
+        .method-badge {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            min-width: 55px;
+            text-align: center;
+        }
+
+        .method-get  {
+            background: rgba(63,185,80,0.15);
+            color: #3fb950;
+            border: 1px solid rgba(63,185,80,0.3);
+        }
+        .method-post {
+            background: rgba(88,166,255,0.15);
+            color: #58a6ff;
+            border: 1px solid rgba(88,166,255,0.3);
+        }
+
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            color: #e6edf3;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .endpoint-desc {
+            color: #8b949e;
+            font-size: 0.82rem;
+            margin-left: auto;
+        }
+
+        .trap-tag {
+            background: rgba(248,81,73,0.1);
+            color: #f85149;
+            border: 1px solid rgba(248,81,73,0.3);
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 80px 40px;
+            text-align: center;
+            background: linear-gradient(135deg,
+                rgba(88,166,255,0.05),
+                rgba(63,185,80,0.03),
+                rgba(248,81,73,0.05));
+        }
+
+        .cta-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #e6edf3;
+        }
+
+        .cta-sub {
+            color: #8b949e;
+            margin-bottom: 35px;
+            font-size: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(13,17,23,0.95);
+            border-top: 1px solid rgba(48,54,61,0.5);
+            padding: 30px 40px;
+            text-align: center;
+            color: #8b949e;
+            font-size: 0.82rem;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0d1117; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(88,166,255,0.3);
+            border-radius: 10px;
+        }
+
+        /* ===== SCAN LINE ===== */
+        .scan-line {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent, #58a6ff, transparent);
+            animation: scanDown 5s linear infinite;
+            z-index: 0;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        @keyframes scanDown {
+            from { top: 0; }
+            to   { top: 100vh; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="scan-line"></div>
+<div id="particles-js"></div>
+
+<div class="content">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <div class="logo">🍯 HoneyShield</div>
+        <div class="nav-links">
+            <a href="#features" class="nav-btn outline">Features</a>
+            <a href="#endpoints" class="nav-btn outline">API Docs</a>
+            <a href="/admin" class="nav-btn filled">
+                <i class="fas fa-shield-alt"></i>
+                Admin Panel
+            </a>
+        </div>
+    </nav>
+
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="animate__animated animate__fadeInUp">
+
+            <div class="hero-badge">
+                <div class="badge-dot"></div>
+                ACTIVE PROTECTION
+            </div>
+
+            <h1 class="hero-title">
+                Catch Hackers<br>
+                <span class="gradient-text">Before They Strike</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Advanced FinTech API honeypot system with real-time
+                threat detection, rate limiting traps, and beautiful
+                security dashboard.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/admin" class="btn-primary-hero">
+                    🛡️ Open Dashboard
+                </a>
+                <a href="#how-it-works" class="btn-secondary-hero">
+                    ⚡ How It Works
+                </a>
+            </div>
+
+            <!-- Mini stats -->
+            <div style="display:flex; gap:30px; justify-content:center; flex-wrap:wrap;">
+
+                <div style="text-align:center;">
+                    <div id="liveAttacks"
+                         style="font-size:2rem; font-weight:900; color:#f85149;">
+                        --
+                    </div>
+                    <div style="font-size:0.75rem; color:#8b949e; letter-spacing:1px;">
+                        ATTACKS CAUGHT
+                    </div>
+                </div>
+
+                <div style="text-align:center;">
+                    <div id="liveBlocked"
+                         style="font-size:2rem; font-weight:900; color:#e3b341;">
+                        --
+                    </div>
+                    <div style="font-size:0.75rem; color:#8b949e; letter-spacing:1px;">
+                        IPs BLOCKED
+                    </div>
+                </div>
+
+                <div style="text-align:center;">
+                    <div style="font-size:2rem; font-weight:900; color:#3fb950;">
+                        6
+                    </div>
+                    <div style="font-size:0.75rem; color:#8b949e; letter-spacing:1px;">
+                        TRAPS ARMED
+                    </div>
+                </div>
+
+                <div style="text-align:center;">
+                    <div style="font-size:2rem; font-weight:900; color:#58a6ff;">
+                        24/7
+                    </div>
+                    <div style="font-size:0.75rem; color:#8b949e; letter-spacing:1px;">
+                        MONITORING
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== FEATURES ===== -->
+    <section class="section" id="features">
+        <div class="section-title animate__animated animate__fadeIn">
+            🔐 Security Features
+        </div>
+        <p class="section-sub">
+            Multiple layers of protection for your FinTech API
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card blue">
+                    <span class="feature-icon">🍯</span>
+                    <div class="feature-title">Honeypot Traps</div>
+                    <div class="feature-desc">
+                        6 fake endpoints that look real to hackers.
+                        Any access immediately triggers detection,
+                        logging, and IP blocking.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card green">
+                    <span class="feature-icon">🚦</span>
+                    <div class="feature-title">Rate Limiting</div>
+                    <div class="feature-desc">
+                        Smart request throttling catches bots and
+                        automated scanners. 3 strikes and you're
+                        permanently blocked.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card red">
+                    <span class="feature-icon">📊</span>
+                    <div class="feature-title">Live Dashboard</div>
+                    <div class="feature-desc">
+                        Real-time security operations center with
+                        attack feeds, charts, and instant
+                        notifications.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card purple">
+                    <span class="feature-icon">🚫</span>
+                    <div class="feature-title">Auto IP Blocking</div>
+                    <div class="feature-desc">
+                        Attackers are automatically banned the
+                        moment they trigger a trap. Zero manual
+                        intervention needed.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card yellow">
+                    <span class="feature-icon">📝</span>
+                    <div class="feature-title">Attack Logging</div>
+                    <div class="feature-desc">
+                        Every attack is logged with IP, endpoint,
+                        severity, timestamp, and payload data for
+                        forensic analysis.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card orange">
+                    <span class="feature-icon">🔔</span>
+                    <div class="feature-title">Real-time Alerts</div>
+                    <div class="feature-desc">
+                        Instant toast notifications when new
+                        attacks are detected. Dashboard auto-refreshes
+                        every 5 seconds.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-section" id="how-it-works">
+        <div style="max-width:1100px; margin:0 auto;">
+
+            <div class="section-title">⚡ How It Works</div>
+            <p class="section-sub">
+                Every request goes through multiple security layers
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Request Arrives</div>
+                        <div class="step-desc">
+                            Hacker or bot sends a request to your API
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Blocklist Check</div>
+                        <div class="step-desc">
+                            Is this IP already banned?
+                            If yes → instant block
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Honeypot Check</div>
+                        <div class="step-desc">
+                            Is this a fake endpoint?
+                            If yes → log, ban, fake response
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Rate Check</div>
+                        <div class="step-desc">
+                            Too many requests?
+                            3 violations = permanent ban
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===== API ENDPOINTS ===== -->
+    <section class="endpoints-section" id="endpoints">
+
+        <div class="section-title">📡 API Endpoints</div>
+        <p class="section-sub">Real endpoints for users + Trap endpoints for hackers</p>
+
+        <h6 style="color:#3fb950; margin-bottom:12px; letter-spacing:1px;">
+            ✅ REAL ENDPOINTS
+        </h6>
+
+        <div class="endpoint-item">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-path">/api/v1/balance</span>
+            <span class="endpoint-desc">Check account balance</span>
+        </div>
+
+        <div class="endpoint-item">
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-path">/api/v1/transfer</span>
+            <span class="endpoint-desc">Transfer money</span>
+        </div>
+
+        <div class="endpoint-item">
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-path">/api/v1/login</span>
+            <span class="endpoint-desc">User login</span>
+        </div>
+
+        <div class="endpoint-item">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-path">/api/v1/transactions</span>
+            <span class="endpoint-desc">Transaction history</span>
+        </div>
+
+        <h6 style="color:#f85149; margin:25px 0 12px; letter-spacing:1px;">
+            🍯 HONEYPOT TRAPS (Fake — For Hackers)
+        </h6>
+
+        <div class="endpoint-item" style="border-color:rgba(248,81,73,0.2);">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-path">/api/admin/users</span>
+            <span class="endpoint-desc">Fake admin panel</span>
+            <span class="trap-tag">TRAP</span>
+        </div>
+
+        <div class="endpoint-item" style="border-color:rgba(248,81,73,0.2);">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-path">/.env</span>
+            <span class="endpoint-desc">Fake config file</span>
+            <span class="trap-tag">TRAP</span>
+        </div>
+
+        <div class="endpoint-item" style="border-color:rgba(248,81,73,0.2);">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-path">/api/backup/database</span>
+            <span class="endpoint-desc">Fake DB backup</span>
+            <span class="trap-tag">TRAP</span>
+        </div>
+
+        <div class="endpoint-item" style="border-color:rgba(248,81,73,0.2);">
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-path">/api/internal/transfer</span>
+            <span class="endpoint-desc">Fake internal API</span>
+            <span class="trap-tag">TRAP</span>
+        </div>
+
+    </section>
+
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section">
+        <div class="cta-title">
+            Ready to Catch Hackers? 🎯
+        </div>
+        <p class="cta-sub">
+            Open the admin dashboard to see all attacks in real-time
+        </p>
+        <a href="/admin" class="btn-primary-hero"
+           style="display:inline-block; font-size:1.1rem; padding:16px 45px;">
+            🛡️ Open Security Dashboard
+        </a>
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div style="margin-bottom:10px;">
+            🍯 <strong style="color:#58a6ff;">HoneyShield</strong>
+            — FinTech API Security System
+        </div>
+        <div>
+            Built with Python + Flask • For Educational Purposes Only
+        </div>
+    </footer>
+
+</div>
+<!-- End content -->
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Particles
+particlesJS('particles-js', {
+    particles: {
+        number: { value: 50 },
+        color: { value: ['#58a6ff','#3fb950','#f85149'] },
+        shape: { type: 'circle' },
+        opacity: { value: 0.25, random: true },
+        size: { value: 2, random: true },
+        line_linked: {
+            enable: true,
+            distance: 130,
+            color: '#30363d',
+            opacity: 0.25,
+            width: 1
+        },
+        move: { enable: true, speed: 1.2, random: true }
+    },
+    interactivity: {
+        events: {
+            onhover: { enable: true, mode: 'repulse' }
+        }
+    }
+});
+
+// Load live stats from API
+async function loadLiveStats() {
+    try {
+        const res = await fetch('/api/stats');
+        const data = await res.json();
+        document.getElementById('liveAttacks').textContent =
+            data.total_attacks || 0;
+        document.getElementById('liveBlocked').textContent =
+            data.blocked_ips || 0;
+    } catch(e) {}
+}
+
+loadLiveStats();
+setInterval(loadLiveStats, 5000);
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+
+</body>
+</html>

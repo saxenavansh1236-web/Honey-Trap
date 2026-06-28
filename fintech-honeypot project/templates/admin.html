@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍯 HoneyShield - FinTech Security</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #050a0f;
+            color: #c9d1d9;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%; height: 100%;
+            top: 0; left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper { position: relative; z-index: 1; }
+
+        .navbar {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(88, 166, 255, 0.2);
+            padding: 12px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #58a6ff, #3fb950, #f85149);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .threat-level {
+            background: linear-gradient(135deg, #f85149, #ff6b35);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: threatPulse 2s infinite;
+        }
+
+        @keyframes threatPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(248, 81, 73, 0.5); }
+            50%       { box-shadow: 0 0 25px rgba(248, 81, 73, 0.9); }
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg,
+                rgba(88, 166, 255, 0.1),
+                rgba(63, 185, 80, 0.05),
+                rgba(248, 81, 73, 0.1));
+            border-bottom: 1px solid rgba(88, 166, 255, 0.1);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #58a6ff, #3fb950);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            color: #8b949e;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .stat-card {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.8);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .stat-card.red::before    { background: linear-gradient(90deg, #f85149, #ff6b35); }
+        .stat-card.yellow::before { background: linear-gradient(90deg, #e3b341, #ffa500); }
+        .stat-card.blue::before   { background: linear-gradient(90deg, #58a6ff, #1f6feb); }
+        .stat-card.green::before  { background: linear-gradient(90deg, #3fb950, #2ea043); }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(88, 166, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .stat-icon   { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+        .stat-number { font-size: 3.5rem; font-weight: 900; line-height: 1; margin-bottom: 8px; }
+        .stat-label  { color: #8b949e; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .glow-red    { color: #f85149; text-shadow: 0 0 20px rgba(248,81,73,0.5); }
+        .glow-yellow { color: #e3b341; text-shadow: 0 0 20px rgba(227,179,65,0.5); }
+        .glow-blue   { color: #58a6ff; text-shadow: 0 0 20px rgba(88,166,255,0.5); }
+        .glow-green  { color: #3fb950; text-shadow: 0 0 20px rgba(63,185,80,0.5); }
+
+        .panel {
+            background: rgba(22, 27, 34, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.8);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: border-color 0.3s;
+        }
+
+        .panel:hover { border-color: rgba(88, 166, 255, 0.3); }
+
+        .panel-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(48, 54, 61, 0.8);
+            color: #e6edf3;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .attack-feed { max-height: 350px; overflow-y: auto; }
+
+        .attack-item {
+            background: rgba(13, 17, 23, 0.6);
+            border: 1px solid rgba(48, 54, 61, 0.5);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.4s ease;
+            transition: all 0.3s;
+        }
+
+        .attack-item:hover {
+            background: rgba(88, 166, 255, 0.05);
+            border-color: rgba(88, 166, 255, 0.3);
+            transform: translateX(5px);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .attack-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .attack-icon.critical { background: rgba(248,81,73,0.2);  color: #f85149; }
+        .attack-icon.high     { background: rgba(227,179,65,0.2);  color: #e3b341; }
+        .attack-icon.medium   { background: rgba(88,166,255,0.2);  color: #58a6ff; }
+        .attack-icon.low      { background: rgba(63,185,80,0.2);   color: #3fb950; }
+
+        .attack-details   { flex: 1; min-width: 0; }
+
+        .attack-endpoint {
+            font-family: 'Courier New', monospace;
+            color: #58a6ff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .attack-meta { color: #8b949e; font-size: 0.75rem; margin-top: 3px; }
+
+        .sev-badge {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+
+        .sev-critical { background: rgba(248,81,73,0.2);  color: #f85149; border: 1px solid rgba(248,81,73,0.4); }
+        .sev-high     { background: rgba(227,179,65,0.2); color: #e3b341; border: 1px solid rgba(227,179,65,0.4); }
+        .sev-medium   { background: rgba(88,166,255,0.2); color: #58a6ff; border: 1px solid rgba(88,166,255,0.4); }
+        .sev-low      { background: rgba(63,185,80,0.2);  color: #3fb950; border: 1px solid rgba(63,185,80,0.4); }
+
+        .blocked-item {
+            background: rgba(248, 81, 73, 0.05);
+            border: 1px solid rgba(248, 81, 73, 0.2);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: slideIn 0.4s ease;
+            transition: all 0.3s;
+        }
+
+        .blocked-item:hover { background: rgba(248, 81, 73, 0.1); transform: translateX(3px); }
+
+        .blocked-ip     { font-family: 'Courier New', monospace; color: #f85149; font-weight: 700; font-size: 0.9rem; }
+        .blocked-reason { color: #8b949e; font-size: 0.75rem; margin-top: 3px; }
+
+        .btn-unblock {
+            background: rgba(248, 81, 73, 0.15);
+            color: #f85149;
+            border: 1px solid rgba(248, 81, 73, 0.3);
+            padding: 5px 14px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-unblock:hover { background: rgba(248, 81, 73, 0.3); box-shadow: 0 0 15px rgba(248, 81, 73, 0.3); }
+
+        .trap-card {
+            background: rgba(13, 17, 23, 0.7);
+            border: 1px solid rgba(48, 54, 61, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .trap-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+
+        .trap-card-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+        .trap-card-name { font-size: 0.85rem; font-weight: 600; color: #e6edf3; margin-bottom: 5px; }
+        .trap-card-path { font-family: 'Courier New', monospace; font-size: 0.7rem; color: #8b949e; margin-bottom: 8px; }
+
+        .trap-active {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #3fb950;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .pulse-dot {
+            width: 7px; height: 7px;
+            background: #3fb950;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 80px; right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast-item {
+            background: rgba(22, 27, 34, 0.97);
+            border: 1px solid rgba(248, 81, 73, 0.5);
+            border-left: 4px solid #f85149;
+            border-radius: 10px;
+            padding: 14px 18px;
+            min-width: 300px; max-width: 380px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: toastIn 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast-item.green { border-color: rgba(63,185,80,0.5); border-left-color: #3fb950; }
+
+        @keyframes toastIn  { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(100px); } }
+
+        .toast-title       { font-weight: 700; font-size: 0.85rem; color: #f85149; margin-bottom: 4px; }
+        .toast-title.green { color: #3fb950; }
+        .toast-msg         { font-size: 0.8rem; color: #8b949e; }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(248, 81, 73, 0.1);
+            border: 1px solid rgba(248, 81, 73, 0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #f85149;
+            letter-spacing: 1px;
+        }
+
+        .status-bar {
+            background: rgba(13, 17, 23, 0.9);
+            border-top: 1px solid rgba(48, 54, 61, 0.5);
+            padding: 10px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #8b949e;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 100;
+        }
+
+        .status-item { display: flex; align-items: center; gap: 6px; }
+
+        ::-webkit-scrollbar       { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(88, 166, 255, 0.3); border-radius: 10px; }
+
+        .btn-refresh {
+            background: rgba(88,166,255,0.1);
+            color: #58a6ff;
+            border: 1px solid rgba(88,166,255,0.3);
+            padding: 7px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-refresh:hover         { background: rgba(88,166,255,0.2); box-shadow: 0 0 15px rgba(88,166,255,0.3); }
+        .btn-refresh.spinning i    { animation: spin 1s linear infinite; }
+
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .empty-state   { text-align: center; padding: 40px 20px; color: #8b949e; }
+        .empty-state i { font-size: 2.5rem; margin-bottom: 15px; display: block; opacity: 0.4; }
+
+        .chart-wrap { position: relative; height: 260px; }
+
+        .scan-line {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #58a6ff, transparent);
+            animation: scanDown 4s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        @keyframes scanDown { from { top: 0; } to { top: 100vh; } }
+
+        .main-content { padding-bottom: 60px; }
+    </style>
+</head>
+
+<body>
+
+<div class="scan-line"></div>
+<div id="particles-js"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="content-wrapper">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="d-flex align-items-center gap-3">
+            <span class="brand-text">🍯 HoneyShield</span>
+            <span style="color:#8b949e; font-size:0.8rem;">FinTech Security Dashboard</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <div class="live-indicator">
+                <div class="pulse-dot"></div>
+                LIVE
+            </div>
+
+            <span style="color:#8b949e; font-size:0.78rem;">
+                <i class="fas fa-clock"></i>
+                <span id="currentTime">--:--:--</span>
+            </span>
+
+            <span class="threat-level">⚠ THREAT ACTIVE</span>
+
+            <button id="soundBtn" onclick="toggleSound()"
+                style="background:rgba(63,185,80,0.1); color:#3fb950;
+                       border:1px solid rgba(63,185,80,0.3);
+                       padding:7px 16px; border-radius:8px;
+                       cursor:pointer; font-size:0.82rem;">
+                🔊 Sound ON
+            </button>
+
+            <button class="btn-refresh" onclick="refreshAll()" id="refreshBtn">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+
+            <a href="/admin/logout"
+               style="background:rgba(248,81,73,0.1); color:#f85149;
+                      border:1px solid rgba(248,81,73,0.3);
+                      padding:7px 18px; border-radius:8px;
+                      text-decoration:none; font-size:0.82rem;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+
+        <!-- HERO -->
+        <div class="hero-banner">
+            <div class="hero-title animate__animated animate__fadeInDown">
+                🛡️ Security Operations Center
+            </div>
+            <div class="hero-subtitle animate__animated animate__fadeInUp">
+                Real-time honeypot monitoring & threat intelligence
+            </div>
+        </div>
+
+        <div class="container-fluid p-4">
+
+            <!-- STAT CARDS -->
+            <div class="row mb-4">
+
+                <div class="col-xl-3 col-md-6 mb-3">
+                    <div class="stat-card red animate__animated animate__fadeInUp">
+                        <span class="stat-icon">💀</span>
+                        <div class="stat-number glow-red" id="totalAttacks">0</div>
+                        <div class="stat-label">Total Attacks Detected</div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-3">
+                    <div class="stat-card yellow animate__animated animate__fadeInUp" style="animation-delay:0.1s">
+                        <span class="stat-icon">🚫</span>
+                        <div class="stat-number glow-yellow" id="blockedIps">0</div>
+                        <div class="stat-label">IPs Blocked</div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-3">
+                    <div class="stat-card blue animate__animated animate__fadeInUp" style="animation-delay:0.2s">
+                        <span class="stat-icon">⚡</span>
+                        <div class="stat-number glow-blue" id="rateViolations">0</div>
+                        <div class="stat-label">Rate Violations</div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6 mb-3">
+                    <div class="stat-card green animate__animated animate__fadeInUp" style="animation-delay:0.3s">
+                        <span class="stat-icon">🛡️</span>
+                        <div class="stat-number glow-green" style="font-size:1.8rem; padding-top:15px;">SECURE</div>
+                        <div class="stat-label">System Status</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CHARTS ROW -->
+            <div class="row mb-4">
+
+                <div class="col-lg-5 mb-3">
+                    <div class="panel animate__animated animate__fadeIn">
+                        <div class="panel-title">
+                            <span><i class="fas fa-chart-pie" style="color:#58a6ff"></i>&nbsp;Attack Severity</span>
+                        </div>
+                        <div class="chart-wrap">
+                            <canvas id="severityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 mb-3">
+                    <div class="panel animate__animated animate__fadeIn">
+                        <div class="panel-title">
+                            <span><i class="fas fa-chart-line" style="color:#3fb950"></i>&nbsp;Trap Types Triggered</span>
+                        </div>
+                        <div class="chart-wrap">
+                            <canvas id="trapChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ATTACK FEED + BLOCKED IPS -->
+            <div class="row mb-4">
+
+                <div class="col-lg-7 mb-3">
+                    <div class="panel">
+                        <div class="panel-title">
+                            <span><i class="fas fa-bolt" style="color:#f85149"></i>&nbsp;Live Attack Feed</span>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="live-indicator">
+                                    <div class="pulse-dot"></div>
+                                    LIVE
+                                </div>
+                                <span style="color:#8b949e; font-size:0.78rem;" id="attackCount">0 events</span>
+                            </div>
+                        </div>
+                        <div class="attack-feed" id="attackFeed">
+                            <div class="empty-state">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>No attacks detected yet</div>
+                                <div style="font-size:0.8rem; margin-top:5px;">Honeypots are active and waiting...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 mb-3">
+                    <div class="panel">
+                        <div class="panel-title">
+                            <span><i class="fas fa-ban" style="color:#e3b341"></i>&nbsp;Blocked IPs</span>
+                            <span style="color:#8b949e; font-size:0.78rem;" id="blockedCount">0 IPs</span>
+                        </div>
+                        <div class="attack-feed" id="blockedFeed">
+                            <div class="empty-state">
+                                <i class="fas fa-check-circle"></i>
+                                <div>No blocked IPs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ACTIVE TRAPS -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="panel">
+                        <div class="panel-title">
+                            <span><i class="fas fa-crosshairs" style="color:#3fb950"></i>&nbsp;Active Honeypot Traps</span>
+                            <span style="color:#3fb950; font-size:0.78rem;">6 traps armed</span>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                                <div class="trap-card" style="border-color:rgba(248,81,73,0.3)">
+                                    <span class="trap-card-icon">👤</span>
+                                    <div class="trap-card-name">Fake Admin</div>
+                                    <div class="trap-card-path">/api/admin/users</div>
+                                    <div class="trap-active"><div class="pulse-dot"></div>ARMED</div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                                <div class="trap-card" style="border-color:rgba(227,179,65,0.3)">
+                                    <span class="trap-card-icon">📄</span>
+                                    <div class="trap-card-name">Fake .env</div>
+                                    <div class="trap-card-path">/.env</div>
+                                    <div class="trap-active"><div class="pulse-dot"></div>ARMED</div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                                <div class="trap-card" style="border-color:rgba(88,166,255,0.3)">
+                                    <span class="trap-card-icon">🗄️</span>
+                                    <div class="trap-card-name">DB Backup</div>
+                                    <div class="trap-card-path">/api/backup/db</div>
+                                    <div class="trap-active"><div class="pulse-dot"></div>ARMED</div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                                <div class="trap-card" style="border-color:rgba(63,185,80,0.3)">
+                                    <span class="trap-card-icon">💸</span>
+                                    <div class="trap-card-name">Fake Transfer</div>
+                                    <div class="trap-card-path">/api/internal/</div>
+                                    <div class="trap-active"><div class="pulse-dot"></div>ARMED</div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                                <div class="trap-card" style="border-color:rgba(188,140,255,0.3)">
+                                    <span class="trap-card-icon">🔑</span>
+                                    <div class="trap-card-name">Fake Login</div>
+                                    <div class="trap-card-path">/api/admin/login</div>
+                                    <div class="trap-active"><div class="pulse-dot"></div>ARMED</div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-2 col-md-4 col-6 mb-3">
+                                <div class="trap-card" style="border-color:rgba(255,123,114,0.3)">
+                                    <span class="trap-card-icon">🤖</span>
+                                    <div class="trap-card-name">Bot Probe</div>
+                                    <div class="trap-card-path">/wp-admin etc</div>
+                                    <div class="trap-active"><div class="pulse-dot"></div>ARMED</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+        <div class="status-item"><span style="color:#3fb950">●</span><span>All Systems Operational</span></div>
+        <div class="status-item"><i class="fas fa-database" style="color:#58a6ff"></i><span>Database: Connected</span></div>
+        <div class="status-item"><i class="fas fa-sync" style="color:#8b949e"></i><span>Auto-refresh: 5s</span></div>
+        <div class="status-item"><i class="fas fa-code" style="color:#8b949e"></i><span>HoneyShield v1.0</span></div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// =============================================
+// PARTICLES
+// =============================================
+particlesJS('particles-js', {
+    particles: {
+        number: { value: 60, density: { enable: true, value_area: 800 } },
+        color: { value: ['#58a6ff', '#3fb950', '#f85149'] },
+        shape: { type: 'circle' },
+        opacity: { value: 0.3, random: true },
+        size: { value: 2, random: true },
+        line_linked: { enable: true, distance: 150, color: '#30363d', opacity: 0.3, width: 1 },
+        move: { enable: true, speed: 1.5, direction: 'none', random: true, out_mode: 'out' }
+    },
+    interactivity: {
+        detect_on: 'canvas',
+        events: {
+            onhover: { enable: true, mode: 'repulse' },
+            onclick: { enable: true, mode: 'push' }
+        }
+    }
+});
+
+// =============================================
+// CLOCK
+// =============================================
+function updateClock() {
+    document.getElementById('currentTime').textContent = new Date().toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// =============================================
+// CHARTS
+// =============================================
+let severityChart = null;
+let trapChart     = null;
+
+function buildSeverityChart(data) {
+    const ctx    = document.getElementById('severityChart').getContext('2d');
+    const labels = Object.keys(data);
+    const values = Object.values(data);
+    const colorMap = { CRITICAL: '#f85149', HIGH: '#e3b341', MEDIUM: '#58a6ff', LOW: '#3fb950' };
+    const colors   = labels.map(l => colorMap[l] || '#8b949e');
+
+    if (severityChart) severityChart.destroy();
+
+    severityChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels,
+            datasets: [{
+                data: values,
+                backgroundColor: colors,
+                borderColor: '#0d1117',
+                borderWidth: 4,
+                hoverOffset: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#8b949e', padding: 15, font: { size: 11 } }
+                }
+            }
+        }
+    });
+}
+
+function buildTrapChart(logs) {
+    const ctx    = document.getElementById('trapChart').getContext('2d');
+    const counts = {};
+
+    logs.forEach(log => {
+        const parts = log.type.split(' - ');
+        const label = parts[1] || parts[0];
+        const short = label.length > 15 ? label.substring(0, 15) + '...' : label;
+        counts[short] = (counts[short] || 0) + 1;
+    });
+
+    const labels = Object.keys(counts);
+    const values = Object.values(counts);
+
+    if (trapChart) trapChart.destroy();
+
+    trapChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Times Hit',
+                data: values,
+                backgroundColor: labels.map((_, i) =>
+                    ['#58a6ff','#3fb950','#f85149','#e3b341','#bc8cff','#ff7b72'][i % 6]
+                ),
+                borderRadius: 8,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { ticks: { color: '#8b949e', font: { size: 10 } }, grid: { color: 'rgba(48,54,61,0.4)' } },
+                y: { ticks: { color: '#8b949e' }, grid: { color: 'rgba(48,54,61,0.4)' }, beginAtZero: true }
+            }
+        }
+    });
+}
+
+// =============================================
+// HELPERS
+// =============================================
+function sevBadge(s) {
+    const map = { CRITICAL: 'sev-critical', HIGH: 'sev-high', MEDIUM: 'sev-medium', LOW: 'sev-low' };
+    return `<span class="sev-badge ${map[s] || 'sev-low'}">${s}</span>`;
+}
+
+function sevIcon(s) {
+    const map = {
+        CRITICAL: { cls: 'critical', icon: 'skull' },
+        HIGH:     { cls: 'high',     icon: 'exclamation-triangle' },
+        MEDIUM:   { cls: 'medium',   icon: 'exclamation-circle' },
+        LOW:      { cls: 'low',      icon: 'info-circle' }
+    };
+    const d = map[s] || map.LOW;
+    return `<div class="attack-icon ${d.cls}"><i class="fas fa-${d.icon}"></i></div>`;
+}
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(title, msg, isGreen = false) {
+    const container = document.getElementById('toastContainer');
+    const toast     = document.createElement('div');
+    toast.className = `toast-item ${isGreen ? 'green' : ''}`;
+    toast.innerHTML = `
+        <div class="toast-title ${isGreen ? 'green' : ''}">${isGreen ? '✅' : '🚨'} ${title}</div>
+        <div class="toast-msg">${msg}</div>
+    `;
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.style.animation = 'toastOut 0.4s ease forwards';
+        setTimeout(() => toast.remove(), 400);
+    }, 4000);
+}
+
+// =============================================
+// ANIMATE NUMBER
+// =============================================
+function animateNumber(id, target) {
+    const el      = document.getElementById(id);
+    const current = parseInt(el.textContent) || 0;
+    if (current === target) return;
+    const step = target > current ? 1 : -1;
+    let val    = current;
+    const timer = setInterval(() => {
+        val += step;
+        el.textContent = val;
+        if (val === target) clearInterval(timer);
+    }, 30);
+}
+
+// =============================================
+// LOAD STATS
+// =============================================
+async function loadStats() {
+    try {
+        const res  = await fetch('/admin/stats');
+        const data = await res.json();
+
+        animateNumber('totalAttacks',   data.total_attacks   || 0);
+        animateNumber('blockedIps',     data.blocked_ips     || 0);
+        animateNumber('rateViolations', data.rate_violations || 0);
+
+        if (Object.keys(data.by_severity || {}).length > 0) {
+            buildSeverityChart(data.by_severity);
+        }
+    } catch(e) {
+        console.error('Stats error:', e);
+    }
+}
+
+// =============================================
+// LOAD LOGS
+// =============================================
+let lastAttackCount = 0;
+
+async function loadLogs() {
+    try {
+        const res  = await fetch('/admin/logs');
+        const data = await res.json();
+
+        document.getElementById('attackCount').textContent = data.total + ' events';
+
+        const feed = document.getElementById('attackFeed');
+
+        if (data.logs.length === 0) {
+            feed.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>No attacks detected yet</div>
+                    <div style="font-size:0.8rem;margin-top:5px;">Honeypots are armed and waiting...</div>
+                </div>`;
+            lastAttackCount = 0;
+            return;
+        }
+
+        if (data.total > lastAttackCount && lastAttackCount > 0) {
+            const newest = data.logs[0];
+            if (soundEnabled) playAlert(newest.severity);
+            showToast('🚨 New Attack Detected!', `${newest.ip} hit ${newest.endpoint}`);
+        }
+        lastAttackCount = data.total;
+
+        feed.innerHTML = data.logs.map(log => `
+            <div class="attack-item">
+                ${sevIcon(log.severity)}
+                <div class="attack-details">
+                    <div class="attack-endpoint">${log.endpoint}</div>
+                    <div class="attack-meta">
+                        <span style="color:#58a6ff; font-family:monospace;">${log.ip}</span>
+                        &nbsp;•&nbsp;<span>${log.type}</span>
+                        &nbsp;•&nbsp;<span>${log.time}</span>
+                    </div>
+                </div>
+                ${sevBadge(log.severity)}
+            </div>
+        `).join('');
+
+        buildTrapChart(data.logs);
+
+    } catch(e) {
+        console.error('Logs error:', e);
+    }
+}
+
+// =============================================
+// LOAD BLOCKED IPS
+// =============================================
+async function loadBlocked() {
+    try {
+        const res  = await fetch('/admin/blocked');
+        const data = await res.json();
+
+        document.getElementById('blockedCount').textContent = data.total_blocked + ' IPs';
+
+        const feed = document.getElementById('blockedFeed');
+
+        if (data.blocked_ips.length === 0) {
+            feed.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-check-circle"></i>
+                    <div>No blocked IPs</div>
+                </div>`;
+            return;
+        }
+
+        feed.innerHTML = data.blocked_ips.map(b => `
+            <div class="blocked-item">
+                <div>
+                    <div class="blocked-ip"><i class="fas fa-ban" style="font-size:0.8rem"></i>&nbsp;${b.ip}</div>
+                    <div class="blocked-reason">${b.reason}</div>
+                    <div style="color:#8b949e;font-size:0.7rem;margin-top:3px;">${b.blocked_at}</div>
+                </div>
+                <button class="btn-unblock" onclick="unblockIP('${b.ip}')">
+                    <i class="fas fa-unlock"></i> Unblock
+                </button>
+            </div>
+        `).join('');
+
+    } catch(e) {
+        console.error('Blocked error:', e);
+    }
+}
+
+// =============================================
+// UNBLOCK IP
+// =============================================
+async function unblockIP(ip) {
+    if (!confirm(`Unblock IP: ${ip}?`)) return;
+    try {
+        await fetch(`/admin/unblock/${ip}`, { method: 'DELETE' });
+        showToast('IP Unblocked', `${ip} can now access the API`, true);
+        loadBlocked();
+        loadStats();
+    } catch(e) {
+        showToast('Error', 'Could not unblock IP');
+    }
+}
+
+// =============================================
+// REFRESH ALL
+// =============================================
+async function refreshAll() {
+    const btn = document.getElementById('refreshBtn');
+    btn.classList.add('spinning');
+    await Promise.all([loadStats(), loadLogs(), loadBlocked()]);
+    btn.classList.remove('spinning');
+}
+
+// =============================================
+// SOUND ALERTS
+// =============================================
+let audioContext = null;
+let soundEnabled = true;
+
+function initAudio() {
+    if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+}
+
+function playAlert(severity) {
+    initAudio();
+    const configs = {
+        CRITICAL: { freq: 880, duration: 0.8, repeats: 3 },
+        HIGH:     { freq: 660, duration: 0.5, repeats: 2 },
+        MEDIUM:   { freq: 440, duration: 0.3, repeats: 1 },
+        LOW:      { freq: 220, duration: 0.2, repeats: 1 }
+    };
+    const config = configs[severity] || configs.LOW;
+
+    for (let i = 0; i < config.repeats; i++) {
+        setTimeout(() => {
+            const oscillator = audioContext.createOscillator();
+            const gainNode   = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.value = config.freq;
+            oscillator.type = 'sine';
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + config.duration);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + config.duration);
+        }, i * 400);
+    }
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('soundBtn');
+    btn.innerHTML   = soundEnabled ? '🔊 Sound ON'  : '🔇 Sound OFF';
+    btn.style.color = soundEnabled ? '#3fb950' : '#8b949e';
+}
+
+// =============================================
+// INIT
+// =============================================
+refreshAll();
+setInterval(refreshAll, 5000);
+
+</script>
+</body>
+</html>
